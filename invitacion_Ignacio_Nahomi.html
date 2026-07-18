@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ignacio &amp; Nahomi — 23 de junio, 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F7F3F6;
+    --lav:#E4D9EC;
+    --lav-deep:#C9B3DC;
+    --mauve:#8B6F97;
+    --ink:#453B4D;
+    --ink-soft:#8A7E92;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--cream);color:var(--ink);font-family:'Poppins',sans-serif;font-weight:300;overflow-x:hidden;}
+  .cormorant{font-family:'Cormorant Garamond',serif;}
+  .playfair{font-family:'Playfair Display',serif;}
+  .chapter{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--mauve);font-weight:400;}
+  .chapter .num{font-family:'Playfair Display',serif;font-style:italic;font-size:14px;margin-right:6px;}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease, transform 1s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* ===== HEADER (layout opción 3, foto más grande, tipografía opción 2) ===== */
+  .hero{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:0.8fr 1.3fr;
+    align-items:center;
+  }
+  .hero-text{padding:64px 5vw;opacity:0;animation:heroIn 1.1s ease forwards 0.15s;}
+  @keyframes heroIn{ to{opacity:1;} }
+  .hero-names{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:clamp(42px,7vw,76px);
+    line-height:1.08;
+    margin-top:12px;
+  }
+  .hero-amp{color:var(--mauve);font-style:normal;display:block;font-size:0.5em;margin:4px 0;}
+  .hero-date{font-size:14px;letter-spacing:1.5px;color:var(--ink-soft);margin-top:20px;}
+  .hero-photo{
+    position:relative;
+    height:100vh;
+    min-height:560px;
+    overflow:hidden;
+    opacity:0;
+    animation:photoIn 1.3s ease forwards 0.35s;
+  }
+  @keyframes photoIn{ to{opacity:1;} }
+  .hero-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(0.82);}
+  @media(max-width:760px){
+    .hero{grid-template-columns:1fr;}
+    .hero-photo{order:-1;height:56vh;}
+    .hero-text{text-align:center;padding:44px 24px;}
+  }
+
+  section{padding:110px 24px;}
+  .wrap{max-width:640px;margin:0 auto;text-align:center;}
+
+  /* ===== NUESTRA HISTORIA (tipografía opción 1) ===== */
+  .story p.cormorant{font-size:clamp(20px,3vw,26px);line-height:1.6;color:var(--ink);margin-top:24px;}
+  .story .signoff{margin-top:24px;font-size:13px;color:var(--ink-soft);font-style:italic;font-family:'Cormorant Garamond',serif;}
+
+  /* ===== CONTADOR (igual) ===== */
+  .countdown-sec{background:var(--lav);padding:90px 24px;}
+  .countdown{display:flex;justify-content:center;gap:clamp(14px,4vw,44px);margin-top:30px;flex-wrap:wrap;}
+  .cd-num{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,54px);color:var(--mauve);font-weight:500;}
+  .cd-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-soft);margin-top:4px;}
+
+  /* ===== DETALLES (sin "cómo y dónde") ===== */
+  .details .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px;text-align:left;}
+  .detail-card{background:var(--lav);border-radius:16px;padding:30px 26px;}
+  .detail-card h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:8px;}
+  .detail-card p{font-size:14.5px;color:var(--ink-soft);line-height:1.6;}
+  .detail-card a{display:inline-block;margin-top:12px;font-size:13px;color:var(--mauve);text-decoration:none;border-bottom:1px solid var(--mauve);}
+  @media(max-width:640px){.details .detail-grid{grid-template-columns:1fr;}}
+
+  /* ===== MOMENTOS (opción 2, en carrusel) ===== */
+  .gallery{background:var(--lav);}
+  .carousel{position:relative;margin-top:44px;max-width:900px;margin-left:auto;margin-right:auto;}
+  .carousel-track-wrap{overflow:hidden;border-radius:16px;}
+  .carousel-track{display:flex;transition:transform 0.5s ease;}
+  .carousel-page{display:flex;gap:12px;flex:0 0 100%;}
+  .carousel-page img{flex:1 1 0;width:33.333%;height:280px;object-fit:cover;border-radius:12px;filter:saturate(0.85);}
+  @media(max-width:640px){
+    .carousel-page{flex-wrap:wrap;}
+    .carousel-page img{flex:1 1 100%;height:220px;}
+  }
+  .carousel-btn{
+    position:absolute;top:50%;transform:translateY(-50%);
+    background:rgba(255,255,255,0.85);border:none;
+    width:40px;height:40px;border-radius:50%;
+    font-size:18px;color:var(--mauve);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:background 0.25s ease;
+  }
+  .carousel-btn:hover{background:#fff;}
+  .carousel-prev{left:12px;}
+  .carousel-next{right:12px;}
+  .carousel-dots{display:flex;justify-content:center;gap:8px;margin-top:16px;}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--lav-deep);cursor:pointer;transition:background 0.25s ease;}
+  .dot.active{background:var(--mauve);}
+
+  /* ===== RSVP con límite de invitados ===== */
+  .rsvp form{margin-top:36px;display:flex;flex-direction:column;gap:14px;text-align:left;}
+  .rsvp label{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);margin-bottom:5px;display:block;}
+  .rsvp input, .rsvp select, .rsvp textarea{width:100%;padding:12px 14px;border:1px solid var(--lav-deep);background:#fff;font-family:'Poppins',sans-serif;font-size:14.5px;color:var(--ink);border-radius:10px;}
+  .rsvp input:focus, .rsvp select:focus, .rsvp textarea:focus{outline:none;border-color:var(--mauve);}
+  .rsvp input:disabled{background:#f2f0f3;color:var(--ink-soft);}
+  .rsvp-hint{font-size:12.5px;color:var(--mauve);margin-top:4px;min-height:16px;}
+  .rsvp button{margin-top:6px;padding:15px;background:var(--mauve);color:#fff;border:none;border-radius:10px;letter-spacing:1.5px;text-transform:uppercase;font-size:12.5px;cursor:pointer;transition:background 0.3s ease;}
+  .rsvp button:hover{background:var(--ink);}
+  .rsvp button:disabled{background:var(--lav-deep);cursor:not-allowed;}
+  .rsvp-confirm{display:none;margin-top:22px;padding:18px;background:var(--lav);border-radius:10px;font-family:'Playfair Display',serif;font-style:italic;font-size:17px;}
+  .rsvp-error{display:none;margin-top:14px;padding:12px 16px;background:#F6E4E4;color:#8B4B4B;border-radius:8px;font-size:13.5px;}
+
+  footer{background:var(--ink);color:var(--lav);text-align:center;padding:60px 24px 36px;}
+  footer .playfair{font-size:26px;font-style:italic;color:var(--cream);}
+  footer p{margin-top:8px;font-size:12.5px;letter-spacing:1px;color:var(--lav-deep);}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="chapter"><span class="num">I</span>Nos casamos</p>
+    <h1 class="hero-names">Ignacio<span class="hero-amp">&amp;</span>Nahomi</h1>
+    <p class="hero-date">23 de junio de 2027 — Minatitlán, Veracruz</p>
+  </div>
+  <div class="hero-photo">
+    <img src="https://loremflickr.com/1400/1600/wedding,couple/all?lock=91" alt="Foto de portada">
+  </div>
+</section>
+
+<section class="story">
+  <div class="wrap reveal">
+    <p class="chapter"><span class="num">II</span>Nuestra historia</p>
+    <p class="cormorant">
+      Un 23 de junio nos prometimos el uno al otro. Dos años después, ese mismo día,
+      hemos decidido dar el siguiente paso y unir nuestras vidas para siempre — con la misma
+      certeza de aquella tarde en que decidimos ser "nosotros".
+    </p>
+    <p class="signoff">— borrador, edítenlo antes de publicar —</p>
+  </div>
+</section>
+
+<section class="countdown-sec">
+  <div class="wrap reveal">
+    <p class="chapter"><span class="num">III</span>Faltan</p>
+    <div class="countdown">
+      <div><div class="cd-num" id="cd-days">--</div><div class="cd-label">días</div></div>
+      <div><div class="cd-num" id="cd-hours">--</div><div class="cd-label">horas</div></div>
+      <div><div class="cd-num" id="cd-mins">--</div><div class="cd-label">min</div></div>
+      <div><div class="cd-num" id="cd-secs">--</div><div class="cd-label">seg</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="details">
+  <div class="wrap reveal">
+    <p class="chapter"><span class="num">IV</span>Detalles</p>
+    <div class="detail-grid">
+      <div class="detail-card">
+        <h3>Ceremonia &amp; recepción</h3>
+        <p>18 de Octubre #1, Col. Santa Clara<br>Minatitlán, Veracruz</p>
+        <p style="margin-top:6px;">Hora por confirmar</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=18+de+Octubre+%231+Col.+Santa+Clara+Minatitl%C3%A1n+Veracruz" target="_blank" rel="noopener">Ver mapa →</a>
+      </div>
+      <div class="detail-card">
+        <h3>Código de vestimenta</h3>
+        <p>Formal. Paleta lavanda, malva y tonos claros bienvenidos.</p>
+        <p style="margin-top:6px;">(editable)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <div class="wrap reveal" style="max-width:720px;">
+    <p class="chapter"><span class="num">V</span>Momentos</p>
+    <div class="carousel">
+      <div class="carousel-track-wrap">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-page">
+            <img src="https://loremflickr.com/400/400/wedding,rings/all?lock=11" alt="">
+            <img src="https://loremflickr.com/400/400/bride,groom/all?lock=12" alt="">
+            <img src="https://loremflickr.com/400/400/wedding,couple/all?lock=13" alt="">
+          </div>
+          <div class="carousel-page">
+            <img src="https://loremflickr.com/400/400/married,couple/all?lock=14" alt="">
+            <img src="https://loremflickr.com/400/400/wedding,hands/all?lock=15" alt="">
+            <img src="https://loremflickr.com/400/400/wedding,dance/all?lock=16" alt="">
+          </div>
+        </div>
+      </div>
+      <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Anterior">‹</button>
+      <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Siguiente">›</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="rsvp">
+  <div class="wrap reveal">
+    <p class="chapter"><span class="num">VI</span>Confirma tu asistencia</p>
+    <form id="rsvpForm">
+      <div>
+        <label>Selecciona tu nombre en la lista de invitados</label>
+        <select id="guestSelect" required>
+          <option value="">Selecciona tu nombre</option>
+        </select>
+        <p class="rsvp-hint" id="guestHint"></p>
+      </div>
+      <div>
+        <label>¿Asistirás?</label>
+        <select id="attendSelect" required>
+          <option value="">Selecciona una opción</option>
+          <option>Sí, asistiré</option>
+          <option>No podré asistir</option>
+        </select>
+      </div>
+      <div>
+        <label>Número de acompañantes</label>
+        <input type="number" id="companionsInput" min="0" value="0" disabled>
+        <p class="rsvp-hint" id="companionsHint">Elige tu nombre primero</p>
+      </div>
+      <div>
+        <label>Mensaje para los novios (opcional)</label>
+        <textarea rows="3" placeholder="Escribe aquí..."></textarea>
+      </div>
+      <div class="rsvp-error" id="rsvpError"></div>
+      <button type="submit" id="rsvpSubmit" disabled>Enviar confirmación</button>
+    </form>
+    <div class="rsvp-confirm" id="rsvpConfirm">Gracias por confirmar — nos vemos el 23 de junio de 2027. 💜</div>
+  </div>
+</section>
+
+<footer>
+  <p class="playfair">Ignacio &amp; Nahomi</p>
+  <p>23 de junio, 2027 · Minatitlán, Veracruz</p>
+</footer>
+
+<script>
+  // ----- Scroll reveal -----
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); } });
+  }, {threshold:0.15});
+  reveals.forEach(r=>obs.observe(r));
+
+  // ----- Countdown -----
+  const target = new Date('2027-06-23T00:00:00').getTime();
+  function tick(){
+    const now = Date.now();
+    const diff = Math.max(0, target - now);
+    document.getElementById('cd-days').textContent = Math.floor(diff/(1000*60*60*24));
+    document.getElementById('cd-hours').textContent = String(Math.floor((diff/(1000*60*60))%24)).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(Math.floor((diff/(1000*60))%60)).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(Math.floor((diff/1000)%60)).padStart(2,'0');
+  }
+  tick(); setInterval(tick,1000);
+
+  // ----- Carousel (cada "slide" es una página con 3 fotos en línea) -----
+  const track = document.getElementById('carouselTrack');
+  const slides = track.children;
+  const dotsWrap = document.getElementById('carouselDots');
+  let current = 0;
+  for(let i=0;i<slides.length;i++){
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i===0 ? ' active' : '');
+    dot.addEventListener('click', ()=>goTo(i));
+    dotsWrap.appendChild(dot);
+  }
+  function goTo(i){
+    current = (i + slides.length) % slides.length;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    [...dotsWrap.children].forEach((d,idx)=> d.classList.toggle('active', idx===current));
+  }
+  document.getElementById('carouselPrev').addEventListener('click', ()=>goTo(current-1));
+  document.getElementById('carouselNext').addEventListener('click', ()=>goTo(current+1));
+  setInterval(()=>goTo(current+1), 6000);
+
+  // ----- Lista de invitados con máximo de acompañantes -----
+  // EDITA este array con los nombres reales y el máximo de acompañantes que le corresponde a cada uno.
+  const invitados = [
+    { nombre: "Familia Cruz Reyes", maxAcompanantes: 3 },
+    { nombre: "Familia Garrido", maxAcompanantes: 3 },
+    { nombre: "Juan Pérez", maxAcompanantes: 1 },
+    { nombre: "María López", maxAcompanantes: 1 },
+    { nombre: "Carlos Hernández", maxAcompanantes: 2 },
+    { nombre: "Ana Torres", maxAcompanantes: 0 }
+  ];
+
+  const guestSelect = document.getElementById('guestSelect');
+  invitados.forEach((inv, idx)=>{
+    const opt = document.createElement('option');
+    opt.value = idx;
+    opt.textContent = inv.nombre;
+    guestSelect.appendChild(opt);
+  });
+
+  const companionsInput = document.getElementById('companionsInput');
+  const companionsHint = document.getElementById('companionsHint');
+  const guestHint = document.getElementById('guestHint');
+  const rsvpSubmit = document.getElementById('rsvpSubmit');
+  const rsvpError = document.getElementById('rsvpError');
+
+  function checkFormReady(){
+    rsvpSubmit.disabled = !(guestSelect.value !== "" && document.getElementById('attendSelect').value !== "");
+  }
+
+  guestSelect.addEventListener('change', function(){
+    if(this.value === ""){
+      companionsInput.disabled = true;
+      companionsInput.value = 0;
+      companionsHint.textContent = "Elige tu nombre primero";
+      guestHint.textContent = "";
+      checkFormReady();
+      return;
+    }
+    const inv = invitados[this.value];
+    companionsInput.disabled = false;
+    companionsInput.max = inv.maxAcompanantes;
+    companionsInput.value = 0;
+    companionsHint.textContent = `Puedes traer hasta ${inv.maxAcompanantes} acompañante(s)`;
+    guestHint.textContent = `Cupo total para ${inv.nombre}: ${inv.maxAcompanantes + 1} persona(s)`;
+    checkFormReady();
+  });
+
+  document.getElementById('attendSelect').addEventListener('change', checkFormReady);
+
+  companionsInput.addEventListener('input', function(){
+    const max = parseInt(this.max || 0);
+    if(parseInt(this.value) > max){
+      this.value = max;
+      rsvpError.style.display = 'block';
+      rsvpError.textContent = `El máximo de acompañantes permitido es ${max}.`;
+    } else {
+      rsvpError.style.display = 'none';
+    }
+  });
+
+  document.getElementById('rsvpForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('rsvpConfirm').style.display = 'block';
+    this.reset();
+    companionsInput.disabled = true;
+    companionsHint.textContent = "Elige tu nombre primero";
+    guestHint.textContent = "";
+    rsvpSubmit.disabled = true;
+  });
+</script>
+
+</body>
+</html>
